@@ -1,27 +1,33 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import AppLayout from "./layouts/AppLayout";
+import LandingPage from "./pages/LandingPage";
+import InterviewDashboard from "./pages/InterviewDashboard";
+import InterviewRoom from "./pages/InterviewRoom";
+import "@stream-io/video-react-sdk/dist/css/styles.css";
+import "./App.css";
 
-import './App.css'
-import { SignedIn, SignedOut, SignInButton, SignOutButton, UserButton } from '@clerk/clerk-react'
+const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    children: [
+      {
+        path: "/",
+        element: <LandingPage />,
+      },
+      {
+        path: "/dashboard",
+        element: <InterviewDashboard />,
+      },
+    ],
+  },
+  {
+    path: "/interview/:id",
+    element: <InterviewRoom />,
+  },
+]);
 
 function App() {
-
-  return (
-    <>
-      <h1>Welcome to the App</h1>
-      
-      <SignedOut>
-        <SignInButton mode="modal" >
-          <button className="asshd usdjs  dsdjdj">
-            Sign In please
-          </button>
-        </SignInButton>
-      </SignedOut>
-
-      <SignedIn>
-        <SignOutButton />
-        <UserButton />
-      </SignedIn>
-    </>
-  )
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;
